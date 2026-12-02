@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>s
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -23,109 +23,75 @@
         <section class="feed">
             <h2>Inicio</h2>
 
-<!-- INICIO COMPOSER -->
-<div id="composer">
-  <h3>¿Qué está pasando?</h3>
+            <!-- INICIO COMPOSER -->
+            <div id="composer">
+                <h3>¿Qué está pasando?</h3>
 
-  <textarea id="texto" rows="4" cols="50" maxlength="280" placeholder="Escribe tu publicación..."></textarea>
-  <p><span id="contador">0</span> / 280</p>
+                <textarea id="texto" rows="4" cols="50" maxlength="280"
+                    placeholder="Escribe tu publicación..."></textarea>
 
-  <label>Agregar imagen:</label>
-  <input type="file" id="imagen" accept="image/*">
-  <br><br>
-  <img id="vista" src="" alt="" width="200" style="display:none">
-  <br>
+                <p><span id="contador">0</span> / 280</p>
 
-  <button id="publicar" disabled>Publicar</button>
-</div>
+                <label>Agregar imagen:</label>
+                <input type="file" id="imagen" accept="image/*">
 
-<script>
-  var texto = document.getElementById("texto");
-  var contador = document.getElementById("contador");
-  var imagen = document.getElementById("imagen");
-  var vista = document.getElementById("vista");
-  var publicar = document.getElementById("publicar");
+                <br><br>
 
-  texto.addEventListener("input", function () {
-    contador.textContent = texto.value.length;
-    publicar.disabled = texto.value.trim().length === 0;
-  });
+                <img id="vista" src="" alt="" width="200" style="display:none">
 
-  imagen.addEventListener("change", function () {
-    var archivo = imagen.files[0];
-    if (archivo) {
-      vista.src = URL.createObjectURL(archivo);
-      vista.style.display = "block";
-    } else {
-      vista.style.display = "none";
-    }
-  });
+                <br>
 
-  publicar.addEventListener("click", function () {
-    alert("Publicación enviada: " + texto.value);
-    texto.value = "";
-    contador.textContent = 0;
-    imagen.value = "";
-    vista.style.display = "none";
-    publicar.disabled = true;
-  });
-</script>
-<!-- FIN COMPOSER -->
-<!-- INICIO FILTERS -->
-<div id="filtros">
-  <button id="tab-parati" disabled>Para ti</button>
-  <button id="tab-siguiendo">Siguiendo</button>
-  <p id="filtro-actual">Mostrando: Para ti</p>
-  <hr>
-</div>
+                <button id="publicar" disabled>Publicar</button>
+            </div>
+            <!-- FIN COMPOSER -->
 
-<script>
-  var tabParaTi = document.getElementById("tab-parati");
-  var tabSiguiendo = document.getElementById("tab-siguiendo");
-  var filtroActual = document.getElementById("filtro-actual");
+            <!-- INICIO FILTERS -->
+            <div id="filtros">
+                <button id="tab-parati" disabled>Para ti</button>
+                <button id="tab-siguiendo">Siguiendo</button>
+                <p id="filtro-actual">Mostrando: Para ti</p>
+                <hr>
+            </div>
+            <!-- FIN FILTERS -->
 
-  tabParaTi.addEventListener("click", function () {
-    tabParaTi.disabled = true;
-    tabSiguiendo.disabled = false;
-    filtroActual.textContent = "Mostrando: Para ti";
-  });
+            <!-- INICIO FEED -->
+            <div id="feed-lista">
+                <h3>Publicaciones</h3>
 
-  tabSiguiendo.addEventListener("click", function () {
-    tabSiguiendo.disabled = true;
-    tabParaTi.disabled = false;
-    filtroActual.textContent = "Mostrando: Siguiendo";
-  });
-</script>
-<!-- FIN FILTERS -->
-<!-- INICIO FEED -->
-<div id="feed-lista">
-  <h3>Publicaciones</h3>
+                <div class="publicacion">
+                    <p><b>Mariana</b> @mariana · 2h</p>
+                    <p>Hola a todos, este es mi primer post en X.</p>
 
-  <div class="publicacion">
-    <p><b>Mariana</b> @mariana · 2h</p>
-    <p>Hola a todos, este es mi primer post en X.</p>
-    <hr>
-  </div>
+                    <!-- INICIO LIKES -->
+                    <div class="like-box">
+                        <button type="button" class="btn-like">♥ Me gusta</button>
+                        <span class="contador-likes">0</span>
+                    </div>
+                    <!-- FIN LIKES -->
 
-  <div class="publicacion">
-    <p><b>Rosiely</b> @rosiely · 3h</p>
-    <p>Hoy estamos terminando el proyecto de Git.</p>
-    <hr>
-  </div>
+                    <hr>
+                </div>
 
-  <div class="publicacion">
-    <p><b>Daniela</b> @daniela · 5h</p>
-    <p>Ya casi terminamos las ramas del equipo.</p>
-    <hr>
-  </div>
+                <div class="publicacion">
+                    <p><b>Rosiely</b> @rosiely · 3h</p>
+                    <p>Hoy estamos terminando el proyecto de Git.</p>
+                    <hr>
+                </div>
 
-  <div class="publicacion">
-    <p><b>Enrique</b> @enrique · 1d</p>
-    <p>La barra de búsqueda ya funciona.</p>
-    <hr>
-  </div>
-</div>
-<!-- FIN FEED -->
+                <div class="publicacion">
+                    <p><b>Daniela</b> @daniela · 5h</p>
+                    <p>Ya casi terminamos las ramas del equipo.</p>
+                    <hr>
+                </div>
+
+                <div class="publicacion">
+                    <p><b>Enrique</b> @enrique · 1d</p>
+                    <p>La barra de búsqueda ya funciona.</p>
+                    <hr>
+                </div>
+
+            </div>
+            <!-- FIN FEED -->
 
         </section>
 
@@ -135,8 +101,11 @@
 
     </main>
 
+    <!-- NOTA:
+         Los módulos composer, filters y likes están integrados visualmente.
+         Para que sus botones funcionen se necesita JavaScript.
+    -->
+
 </body>
 
 </html>
-
-
