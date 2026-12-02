@@ -71,6 +71,32 @@
   });
 </script>
 <!-- FIN COMPOSER -->
+<!-- INICIO FILTERS -->
+<div id="filtros">
+  <button id="tab-parati" disabled>Para ti</button>
+  <button id="tab-siguiendo">Siguiendo</button>
+  <p id="filtro-actual">Mostrando: Para ti</p>
+  <hr>
+</div>
+
+<script>
+  var tabParaTi = document.getElementById("tab-parati");
+  var tabSiguiendo = document.getElementById("tab-siguiendo");
+  var filtroActual = document.getElementById("filtro-actual");
+
+  tabParaTi.addEventListener("click", function () {
+    tabParaTi.disabled = true;
+    tabSiguiendo.disabled = false;
+    filtroActual.textContent = "Mostrando: Para ti";
+  });
+
+  tabSiguiendo.addEventListener("click", function () {
+    tabSiguiendo.disabled = true;
+    tabParaTi.disabled = false;
+    filtroActual.textContent = "Mostrando: Siguiendo";
+  });
+</script>
+<!-- FIN FILTERS -->
 <!-- INICIO FEED -->
 <div id="feed-lista">
   <h3>Publicaciones</h3>
@@ -112,4 +138,5 @@
 </body>
 
 </html>
+
 
