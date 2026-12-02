@@ -1,0 +1,84 @@
+<!DOCTYPE html>s
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X - Inicio</title>
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>X</h1>
+    </header>
+
+    <main>
+
+        <section class="sidebar">
+            <h2>Menú</h2>
+        </section>
+
+        <section class="feed">
+            <h2>Inicio</h2>
+
+<!-- INICIO COMPOSER -->
+<div id="composer">
+  <h3>¿Qué está pasando?</h3>
+
+  <textarea id="texto" rows="4" cols="50" maxlength="280" placeholder="Escribe tu publicación..."></textarea>
+  <p><span id="contador">0</span> / 280</p>
+
+  <label>Agregar imagen:</label>
+  <input type="file" id="imagen" accept="image/*">
+  <br><br>
+  <img id="vista" src="" alt="" width="200" style="display:none">
+  <br>
+
+  <button id="publicar" disabled>Publicar</button>
+</div>
+
+<script>
+  var texto = document.getElementById("texto");
+  var contador = document.getElementById("contador");
+  var imagen = document.getElementById("imagen");
+  var vista = document.getElementById("vista");
+  var publicar = document.getElementById("publicar");
+
+  texto.addEventListener("input", function () {
+    contador.textContent = texto.value.length;
+    publicar.disabled = texto.value.trim().length === 0;
+  });
+
+  imagen.addEventListener("change", function () {
+    var archivo = imagen.files[0];
+    if (archivo) {
+      vista.src = URL.createObjectURL(archivo);
+      vista.style.display = "block";
+    } else {
+      vista.style.display = "none";
+    }
+  });
+
+  publicar.addEventListener("click", function () {
+    alert("Publicación enviada: " + texto.value);
+    texto.value = "";
+    contador.textContent = 0;
+    imagen.value = "";
+    vista.style.display = "none";
+    publicar.disabled = true;
+  });
+</script>
+<!-- FIN COMPOSER -->
+        </section>
+
+        <section class="rightbar">
+            <h2>Explorar</h2>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
